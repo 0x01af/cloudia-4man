@@ -64,7 +64,7 @@
 ### Set mode bootstrap
 - hosts: all
   vars:
-    run_mode: 'bootstrap'
+    playbook_action: 'bootstrap'
 
 ### Run playbook
 # for "plain_servers"
