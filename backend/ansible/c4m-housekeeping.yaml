@@ -21,7 +21,7 @@
 ### Set mode housekeeping
 - hosts: all
   vars:
-    run_mode: 'housekeeping'
+    playbook_action: 'housekeeping'
 
 - hosts: admin_nodes:&k3s_cluster
   gather_facts: true
