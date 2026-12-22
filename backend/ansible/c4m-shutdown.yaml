@@ -23,12 +23,10 @@
   tasks:
     - name: "Shutdown K8s apps"
       ansible.builtin.include_role:
-      name: k8s_apps
-      tasks_from: shutdown.yaml
+        name: k8s_apps
     - name: "Shutdown K3s components"
       ansible.builtin.include_role:
-      name: k3s_components
-      tasks_from: shutdown.yaml
+        name: k3s_components
 
 - hosts: k3s_agents:&k3s_cluster
   become: true # run with sudo
@@ -39,11 +37,9 @@
     - name: Shutdown K3s agents
       ansible.builtin.include_role:
         name: k3s_agent
-        tasks_from: shutdown.yaml
     - name: Shutdown OS of K3s agents
       ansible.builtin.include_role:
         name: os_basic
-        tasks_from: shutdown.yaml
 
 - hosts: k3s_servers
   order: reverse_inventory
@@ -56,11 +52,9 @@
     - name: Shutdown K3s servers
       ansible.builtin.include_role:
         name: k3s_server
-        tasks_from: shutdown.yaml
     - name: Shutdown OS of K3s servers
       ansible.builtin.include_role:
         name: os_basic
-        tasks_from: shutdown.yaml
 
 #- import_playbook: plain.yaml
 - hosts: plain_servers
@@ -72,7 +66,6 @@
     - name: Shutdown OS of plain_servers
       ansible.builtin.include_role:
         name: os_basic
-        tasks_from: shutdown.yaml
 
 #- import_playbook: zigbee2mqtt.yaml
 # - hosts: zigbee2mqtt_proxies
