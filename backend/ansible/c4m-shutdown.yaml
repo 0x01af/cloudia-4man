@@ -15,7 +15,7 @@
 ### Set mode shutdowm
 - hosts: all
   vars:
-    run_mode: 'shutdown'
+    playbook_action: 'shutdown'
 
 ### Run playbook
 - hosts: admin_nodes:&k3s_cluster
