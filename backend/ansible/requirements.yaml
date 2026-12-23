@@ -8,6 +8,9 @@ collections:
 
 # ansible roles (will be used by ansible-galaxy)
 roles:
-  - name: cloudnative-pg
-    src: git+https://github.com/0x01af/ansible-role-cloudnative-pg.git
-    version: 0.0.1
+  - name: gatus
+    src: git+https://github.com/0x01af/ansible-role-gatus.git
+    version: main
+#  - name: cloudnative-pg
+#    src: git+https://github.com/0x01af/ansible-role-cloudnative-pg.git
+#    version: main
