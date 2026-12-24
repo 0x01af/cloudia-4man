@@ -47,19 +47,6 @@ k8s_apps:
     serial:
       port: "/dev/serial/by-id/<SERIAL_ID>" # /dev/ttyUSB0
       adapter: "zstack" # see https://www.zigbee2mqtt.io/guide/adapters/
-  - name: "gatus"
-    version: "none" # 
-    namespace: "gatus"
-    mode: "prod" # test
-    frontend:
-      fqdn: "gatus.fqdn"
-    endpoints:
-    - name: "example"
-      url: "https://example.org"
-      interval: "60s"
-      conditions:
-        - "[STATUS] == 200"
-        - "[BODY] == pat(*<h1>Example Domain</h1>*)"
   - name: "nginx-php"
     version: "none" # change to "latest" for installing nginx-php
     namespace: "nginx-php"
@@ -74,10 +61,3 @@ k8s_apps:
     storage:
       class_name: "longhorn"
       size: "1Gi"
-  #- name: name - required
-  #  version: version - required
-  #  namespace: namespace
-  #  mode: "prod" # test
-  #  params:
-  #    x: y
-  #  param: value
