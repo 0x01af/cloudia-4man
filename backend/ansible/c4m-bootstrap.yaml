@@ -100,3 +100,4 @@
     - { role: admin_tools, tags: ["admin_tools_only"] }
     - { role: k3s_components, tags: ["k3s_platform_only"] }
     - { role: k8s_apps, tags: ["k8s_apps_only"] }
+    - { role: gatus, tags: ["k8s_apps_only"] }

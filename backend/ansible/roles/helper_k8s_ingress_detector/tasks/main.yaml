@@ -8,18 +8,24 @@
       register: _k8s_ingress_classes
 
     - name: "Select default ingress class (fallback: first one)"
+      vars:
+        _default_names: >-
+          {% for c in _k8s_ingress_classes.resources
+            if (c.metadata.annotations | default({})).get('ingressclass.kubernetes.io/is-default-class') == 'true' %}
+          {{ c.metadata.name }}
+          {% endfor %}
+        _all_names: "{{ _k8s_ingress_classes.resources | map(attribute='metadata.name') | list }}"
       set_fact:
         k8s: >-
           {{
-            k8s | default({}) | combine( { ingress { class: (
-              _k8s_ingress_classes.resources
-              | selectattr('metadata.annotations.ingressclass.kubernetes.io/is-default-class', 'defined')
-              | map(attribute='metadata.name') | list
-              + _k8s_ingress_classes.resources | map(attribute='metadata.name') | list
-            ) | first | default('none')
+            k8s | default({}) | combine({
+              'ingress': {
+                'class': (_default_names.split() + _all_names) | first | default('none')
+              }
+            }, recursive=True)
           }}
         cacheable: true
-
+    
     - name: "Warn user, if no ingress has been detected"
       when: k8s.ingress.class == 'none'
       debug:
