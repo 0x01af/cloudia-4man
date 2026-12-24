@@ -1,0 +1,8 @@
+gatus:
+  version: 'v5.37.0'
+  namespace: "gatus"
+  mode: "test"
+  frontend:
+    fqdn: "gatus.fqdn"
+  alerting: {}
+  endpoints: []
