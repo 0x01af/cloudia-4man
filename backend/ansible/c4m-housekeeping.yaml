@@ -22,13 +22,11 @@
 ## Run playbook
 - hosts: admin_nodes:&k3s_cluster
   gather_facts: true
-  tasks:
-    - name: "Operations for K8s apps"
-      ansible.builtin.include_role:
-        name: k8s_apps
-    - name: "Operations for K3s components"
-      ansible.builtin.include_role:
-        name: k3s_components
+  roles:
+    - { role: admin_tools, tags: ["admin_tools_only"] }
+    - { role: k3s_components, tags: ["k3s_platform_only"] }
+    - { role: k8s_apps, tags: ["k8s_apps_only"] }
+    - { role: gatus, tags: ["k8s_apps_only"] }
 
 - hosts: k3s_agents:&k3s_cluster
   become: true # run with sudo
