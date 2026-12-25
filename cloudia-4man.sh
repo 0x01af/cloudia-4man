@@ -1,9 +1,9 @@
 #!/bin/bash
 # cloudia-4man: Orchestration Service
 #
-# Contact: github.com/0x01af
-# License: need to be improved
-# Version: v2026-delta
+# Author: Olaf Sonderegger (github.com/0x01af)
+# License: Apache-2.0
+# Version: v2026.12
 # based on:
 # - https://linuxize.com/post/bash-functions/
 # - https://github.com/RileyMeta/Bash-Dialog/blob/main/Examples/All_Menus/All_Menus.sh
@@ -189,7 +189,9 @@ function c4m_main() {
     --cancel-label "Exit" \
     --menu "Choose an action: " 0 0 15 \
     1 "Execute bootstrap ..." \
-    2 "Execute shutdown ..." \
+    2 "Execute housekeeping ..." \
+    3 "Execute shutdown ..." \
+    4 "Execute recovery ..." \
     3>&1 1>&2 2>&3)
     
     case $? in
@@ -198,7 +200,12 @@ function c4m_main() {
            1) local scope=$(c4m_scope)
               c4m_action "bootstrap" "$scope"
               ;;
-           2) c4m_action "shutdown"
+           1) local scope=$(c4m_scope)
+              c4m_action "housekeeping" "$scope"
+              ;;
+           1) c4m_action "shutdown"
+              ;;
+           1) c4m_action "recovery"
               ;;
          esac
          ;;
