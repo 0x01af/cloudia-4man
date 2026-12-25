@@ -19,10 +19,6 @@ declare -A C4M_CONFIG=(
 
 ### Preparation
 # Liste der Umgebungen (C4M_ENVIRONMENTS) dynamisch füllen
-# NOT NEEDED: Detecting new infrastructure component
-# - scan directory "/inventory"
-# - new environment found, if a subfolder of "/inventory" isn't listed in file "/inventory/.c4m-inventory.yaml"
-# - new server found, if a subfolder of "/inventory/environment" isn't listed in file "/inventory/.c4m-inventory.yaml"
 C4M_ENVIRONMENTS=()
 # Überprüfen, ob das Verzeichnis existiert
 if [ -d "${C4M_CONFIG[inventory_path]}" ]; then
@@ -39,6 +35,7 @@ else
 fi
 
 # Checking prerequisite
+# 0x01af/ROADMAP: Move into a separate menu function.
 # - pip: if not existing, install it
 # curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
 # python3 get-pip.py --user
