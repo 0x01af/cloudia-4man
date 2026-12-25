@@ -10,19 +10,16 @@
 # further readings:
 # - https://stackoverflow.com/questions/45301295/ansible-task-serial-1-reverse-order
 - name: Check cloudia-4man requirements
-  hosts: all
+  hosts: admin_nodes
   pre_tasks:
-    - name: Verify Ansible is version 2.11 or above. (If this fails you may need to update Ansible)
-      ansible.builtin.assert:
-        that: ansible_version.full is version_compare('2.11', '>=')
-        msg: >
-          "Ansible is out of date. See here for more info: https://docs.technotim.live/posts/ansible-automation/"
+    - ansible.builtin.import_tasks: c4m-pre-tasks.yaml
 
-### Set mode housekeeping
-- hosts: all
+- name: Set playbook action to 'housekeeping'
+  hosts: all
   vars:
     playbook_action: 'housekeeping'
 
+## Run playbook
 - hosts: admin_nodes:&k3s_cluster
   gather_facts: true
   tasks:
