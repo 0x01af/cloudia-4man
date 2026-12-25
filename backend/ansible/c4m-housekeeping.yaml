@@ -1,5 +1,5 @@
 ---
-# cloudia-4man (c4m) operations
+# cloudia-4man (c4m) housekeeping
 # 
 # Operations consists of:
 # - house keeping: clean-up caches/logs/services/pods/... and restore states
