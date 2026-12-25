@@ -29,13 +29,8 @@
   # become_user: root -> run as root (default)
   # ignore_errors: true
   gather_facts: true
-  tasks:
-    - name: Shutdown K3s agents
-      ansible.builtin.include_role:
-        name: k3s_agent
-    - name: Shutdown OS of K3s agents
-      ansible.builtin.include_role:
-        name: os_basic
+  roles:
+    - { role: os_basic, tags: ["os_basic_only"] }
 
 - hosts: k3s_servers
   order: reverse_inventory
@@ -44,13 +39,8 @@
   # ignore_errors: true
   serial: 1
   gather_facts: true
-  tasks:
-    - name: Shutdown K3s servers
-      ansible.builtin.include_role:
-        name: k3s_server
-    - name: Shutdown OS of K3s servers
-      ansible.builtin.include_role:
-        name: os_basic
+  roles:
+    - { role: os_basic, tags: ["os_basic_only"] }
 
 #- import_playbook: plain.yaml
 - hosts: plain_servers
@@ -58,10 +48,8 @@
   # become: true # run with sudo
   # become_user: root -> run as root (default)
   # ignore_errors: true
-  tasks:
-    - name: Shutdown OS of plain_servers
-      ansible.builtin.include_role:
-        name: os_basic
+  roles:
+    - { role: os_basic, tags: ["os_basic_only"] }
 
 #- import_playbook: zigbee2mqtt.yaml
 # - hosts: zigbee2mqtt_proxies
