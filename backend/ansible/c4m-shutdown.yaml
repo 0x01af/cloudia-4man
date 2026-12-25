@@ -31,7 +31,7 @@
     - { role: k3s_agent, tags: ["k3s_platform_only"] }
     - { role: os_basic, tags: ["os_basic_only"] }
 
-- hosts: k3s_servers
+- hosts: k3s_servers:&k3s_cluster
   order: reverse_inventory
   become: true # run with sudo
   # become_user: root -> run as root (default)
