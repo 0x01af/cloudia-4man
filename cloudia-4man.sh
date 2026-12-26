@@ -188,7 +188,6 @@ function c4m_main() {
     1 "Execute bootstrap ..." \
     2 "Execute housekeeping ..." \
     3 "Execute shutdown ..." \
-    4 "Execute recovery ..." \
     3>&1 1>&2 2>&3)
     
     case $? in
@@ -201,8 +200,6 @@ function c4m_main() {
               c4m_action "housekeeping" "$scope"
               ;;
            1) c4m_action "shutdown"
-              ;;
-           1) c4m_action "recovery"
               ;;
          esac
          ;;
