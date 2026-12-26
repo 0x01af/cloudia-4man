@@ -156,10 +156,9 @@ needs to be proofed
 Cloudia as foreman allows you to control Ansible plays by setting variable `playbook_action`:
 | `playbook_action` Value | Description | State |
 | --- | --- | :---: |
-| **bootstrap** (default) | install/update/configure, it's the production-ready default behavior |  :mag: dev-mode |
-| **housekeeping** | save/backup/clean logs/remove temporary |  :mag: dev-mode |
+| **bootstrap** (default) | install/update/configure, it's the typically behavior of Ansible playbooks |  :mag: dev-mode |
+| **housekeeping** | save/backup/clean logs/remove temporary/verify/validate/test |  :mag: dev-mode |
 | **shutdown** | save/backup/stop |  :mag: dev-mode |
-| **recovery** | startup/verify/validate/test |  :mag: dev-mode |
 | **uninstall** | save/backup/stop/uninstall/remove files | :bulb: idea |
 
 If a role doesn't apply with set `playbook_action`, than Cloudia as foreman informs you.
