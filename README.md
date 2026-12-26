@@ -153,7 +153,8 @@ needs to be proofed
       run provisioning service, and start configuration & deployment management.
 
 ### Advanced usage
-Cloudia as foreman allows you to control Ansible plays by setting variable `playbook_action`:
+Cloudia as foreman allows you to control Ansible plays by setting variable `playbook_action`. The Orchestration Service shell script cloudia-4man.sh will guide you by menu. If a role supports this advanced usage, well-suited tasks are executed by the role.
+
 | `playbook_action` Value | Description | State |
 | --- | --- | :---: |
 | **bootstrap** (default) | install/update/configure, it's the typically behavior of Ansible playbooks |  :mag: dev-mode |
