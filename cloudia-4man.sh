@@ -160,10 +160,11 @@ function c4m_scope() {
     --backtitle "${C4M_CONFIG[dialog_backtitle]}" \
     --title "Playbook scope" \
     --nocancel \
-    --checklist "Choose a scope: " 0 0 15 \
-    "os_basic_only" "Run OS Basic only" off \
-    "admin_tools_only" "Run Admin Tools only" off \
-    "k8s_apps_only" "Run K8s Apps only" off \
+    --checklist "Set a scope: " 0 0 15 \
+    "scope_infrastructure" "infrastructure" off \
+    "scope_platform" "platform" off \
+    "scope_application" "application" off \
+    "scope_tooling" "tooling" off \
     3>&1 1>&2 2>&3)
 
   if [ -z "$scope" ]; then
@@ -199,7 +200,8 @@ function c4m_main() {
            1) local scope=$(c4m_scope)
               c4m_action "housekeeping" "$scope"
               ;;
-           1) c4m_action "shutdown"
+           1) local scope=$(c4m_scope)
+              c4m_action "shutdown" "$scope"
               ;;
          esac
          ;;
