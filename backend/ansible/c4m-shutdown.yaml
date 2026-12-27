@@ -51,8 +51,8 @@
     - { role: gatus, tags: ["scope_application"] }
 - hosts: apps:&mosquitto:&plain_servers
   gather_facts: true
-  roles:
-    - { role: mosquitto, tags: ["scope_application"] }
+  roles: []
+    # - { role: mosquitto, tags: ["scope_application"] }
 
 - hosts: plain_servers
   gather_facts: true
