@@ -1,4 +1,0 @@
----
-- name: os_basic:shutdown - shutdown system
-  community.general.shutdown:
-    msg: "shutdown by Ansible playbook with role os_basic"
