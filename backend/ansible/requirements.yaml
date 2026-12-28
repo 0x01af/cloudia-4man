@@ -1,10 +1,11 @@
 ---
 # ansible collections (will be used by ansible-galaxy)
+# Current: Ansible 15.1 / ansible-core 2.22.1
 collections:
   - name: community.general
-    version: 12.3.0
+    version: 14.1.0
   - name: kubernetes.core
-    version: 6.2.0
+    version: 6.6.0
 
 # ansible roles (will be used by ansible-galaxy)
 roles:
