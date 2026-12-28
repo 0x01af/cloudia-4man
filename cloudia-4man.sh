@@ -42,9 +42,9 @@ fi
 # - ansible: if not existing, install it
 # python3 -m pip install --user ansible
 # - ansible collections: ensure, all required collections are installed
-ansible-galaxy collection install --force -r backend/ansible/requirements.yaml
+ansible-galaxy collection install --force -r backend/ansible/requirements.yaml --no-deps
 # - ansible roles: ensure, all required roles are installed
-ansible-galaxy role install --force --roles-path backend/ansible/roles -r backend/ansible/requirements.yaml
+ansible-galaxy role install --force --roles-path backend/ansible/roles -r backend/ansible/requirements.yaml --no-deps
 # - python libraries: ensure, all required python libraries are installed (https://packaging.python.org/en/latest/tutorials/installing-packages/)
 python3 -m pip install -r backend/python/requirements.txt
 
