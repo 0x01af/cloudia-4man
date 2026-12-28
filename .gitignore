@@ -1,3 +1,4 @@
+.c4m-first-run
 inventory/*
 !inventory/0-template/
 !inventory/0-template/**
