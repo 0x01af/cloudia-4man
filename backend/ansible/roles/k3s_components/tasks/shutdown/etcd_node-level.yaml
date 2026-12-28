@@ -1,0 +1,11 @@
+---
+- name: Check, if etcd is used
+  ansible.builtin.stat:
+    path: /var/lib/rancher/k3s/server/db/etcd
+  register: k3s_etcd_dir
+ 
+- name: Create etcd snapshot (once per cluster)
+  ansible.builtin.command: k3s etcd-snapshot save --name pre-shutdown
+  run_once: true
+  when: k3s_etcd_dir.stat.exists
+  ignore_errors: true
