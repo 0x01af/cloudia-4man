@@ -16,6 +16,14 @@ declare -A C4M_CONFIG=(
     [dialog_backtitle]="Cloudia - the foreman (cloudia-4man)"
 )
 
+### First run
+if [ ! -f "./.c4m-first-run" ]; then
+  # - pip: if not existing, install it
+  curl https://bootstrap.pypa.io/get-pip.py --create-dirs -o /tmp/c4m/get-pip.py
+  python3 /tmp/c4m/get-pip.py --user
+  touch .c4m-first-run
+fi
+
 ### Preparation
 # Liste der Umgebungen (C4M_ENVIRONMENTS) dynamisch füllen
 C4M_ENVIRONMENTS=()
@@ -35,9 +43,6 @@ fi
 
 # Checking prerequisite
 # 0x01af/ROADMAP: Move into a separate menu function.
-# - pip: if not existing, install it
-# curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
-# python3 get-pip.py --user
 # - ansible-core & libraries: ensure, ansible-core and all required python libraries are installed (https://packaging.python.org/en/latest/tutorials/installing-packages/)
 python3 -m pip install --user -r backend/python/requirements.txt
 # - ansible collections: ensure, all required collections are installed
