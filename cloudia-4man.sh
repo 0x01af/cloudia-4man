@@ -72,11 +72,7 @@ function c4m_run_ansible() {
   local env="${3}"
   
   # Starting provisioning service, and configuration & deployment management
-  # ansible-playbook backend/ansible/c4m-bootstrap.yaml -i inventory/{$environment}/environment.yaml --ask-vault-pass
-  ## do os_basic_only: like os updates and so on.
-  # ansible-playbook backend/ansible/c4m-bootstrap.yaml -i inventory/{$environment}/environment.yaml --tags "os_basic_only" --ask-vault-pass
-  ## do k8s_apps_only: like k8s apps deployment and updatek8s apps deployment and updates
-  # ansible-playbook backend/ansible/c4m-bootstrap.yaml -i inventory/{$environment}/environment.yaml --tags "k8s_apps_only" --ask-vault-pass
+  # ansible-playbook backend/ansible/c4m-bootstrap.yaml -i inventory/{$environment}/environment.yaml --tags "{$scope}" --ask-vault-pass
   local ANSIBLE_ARGS=("backend/ansible/c4m-$action.yaml" -i "${C4M_CONFIG[inventory_path]}/$env/environment.yaml" --ask-vault-pass)
   if [[ -n "$scope" && "$scope" != "any" ]]; then
     ANSIBLE_ARGS+=(--tags "$scope")
