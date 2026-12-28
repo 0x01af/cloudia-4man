@@ -4,10 +4,32 @@
 # - https://docs.k3s.io/cli/certificate#client-and-server-certificates
 # - https://blog.doenselmann.com/kubernetes-etcd-backup-mit-ansible/
 - name: "k3s_cluster:shutdown - backup first"
-  include_tasks: backup.yaml
+  include_tasks: shutdown/etcd_node-level.yaml
+
+- ---
+# K3s-Level (läuft auf dem Admin-Node, Zugriff über kubernetes.core).
+# Reihenfolge:
+#   Cordon -> Apps mit Longhorn-Volumes auf 0 -> CNPG hibernieren
+#   -> warten bis Longhorn-Volumes detached sind -> Drain
+# Notfall-Prinzip: API nicht erreichbar oder Einzelschritt fehlgeschlagen -> weiter
+- name: Cluster geordnet stoppen
+  when: k3s_nodes is succeeded
+  ignore_errors: true
+  block:
+    - ansible.builtin.import_tasks: shutdown_workloads.yml
+    - ansible.builtin.import_tasks: shutdown_cnpg.yml
+    - ansible.builtin.import_tasks: shutdown_longhorn.yml
+    - ansible.builtin.import_tasks: shutdown_drain.yml
+
 
 - name: "k3s_cluster:shutdown - mark all nodes unschedulable (cordon)"
   kubernetes.core.k8s_drain:
     state: cordon
     name: {{ item }}
   with_items: "{{ groups['k3s_agents'] }}"
+- name: "k3s_cluster:shutdown - mark all nodes unschedulable (cordon)"
+  kubernetes.core.k8s_drain:
+    state: cordon
+    name: {{ item }}
+  with_items: "{{ groups['k3s_server'] }}"
+  
