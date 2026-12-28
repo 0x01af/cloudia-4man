@@ -7,3 +7,22 @@ os_local:
   keyboard:
     model: 'pc105'
     layout: 'ch'
+
+# Defaults for set network interface controller
+os_network:
+  iface: eth1
+  ip4:
+    address: "192.168.0.123"
+    cidr: "24"
+    gateway: "192.168.0.1"
+  ip6:
+    address:
+    cidr: "64"
+    gateway: "
+  dns:
+    domains:
+      - "example.com"
+      - "example.org"
+    servers:
+      - "192.168.0.1"
+      - ""
