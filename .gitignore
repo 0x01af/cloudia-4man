@@ -15,5 +15,3 @@ backend/ansible/roles/*
 !backend/ansible/roles/k3s_agent/**
 !backend/ansible/roles/k8s_apps/
 !backend/ansible/roles/k8s_apps/**
-!backend/ansible/roles/os_basic/
-!backend/ansible/roles/os_basic/**
