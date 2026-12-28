@@ -38,14 +38,12 @@ fi
 # - pip: if not existing, install it
 # curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
 # python3 get-pip.py --user
-# - ansible: if not existing, install it
-# python3 -m pip install --user ansible
+# - ansible-core & libraries: ensure, ansible-core and all required python libraries are installed (https://packaging.python.org/en/latest/tutorials/installing-packages/)
+python3 -m pip install --user -r backend/python/requirements.txt
 # - ansible collections: ensure, all required collections are installed
 ansible-galaxy collection install --force -r backend/ansible/requirements.yaml --no-deps
 # - ansible roles: ensure, all required roles are installed
 ansible-galaxy role install --force --roles-path backend/ansible/roles -r backend/ansible/requirements.yaml --no-deps
-# - python libraries: ensure, all required python libraries are installed (https://packaging.python.org/en/latest/tutorials/installing-packages/)
-python3 -m pip install -r backend/python/requirements.txt
 
 ### Main Functions
 # INCLUDED AT ANSIBLE: Running provisioning service
