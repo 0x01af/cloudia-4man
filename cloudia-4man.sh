@@ -16,8 +16,8 @@ trap 'c4m_aborted' INT
 # Konstanten als assoziatives Array (Benötigt Bash 4.0+)
 declare -A C4M_CONFIG=(
     [base_path]="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-    [venv_path]="${base_path}/.c4m"
-    [inventory_path]="${base_path}/inventory"
+    [venv_path]="${C4M_CONFIG[base_path]}/.c4m"
+    [inventory_path]="${C4M_CONFIG[base_path]}/inventory"
     [dialog_backtitle]="Cloudia - the foreman (cloudia-4man)"
 )
 
