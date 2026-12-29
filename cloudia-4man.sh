@@ -16,14 +16,6 @@ declare -A C4M_CONFIG=(
     [dialog_backtitle]="Cloudia - the foreman (cloudia-4man)"
 )
 
-### First run
-if [ ! -f "./.c4m-first-run" ]; then
-  # - pip: if not existing, install it
-  curl https://bootstrap.pypa.io/get-pip.py --create-dirs -o /tmp/c4m/get-pip.py
-  python3 /tmp/c4m/get-pip.py --user
-  touch .c4m-first-run
-fi
-
 ### Preparation
 # Liste der Umgebungen (C4M_ENVIRONMENTS) dynamisch füllen
 C4M_ENVIRONMENTS=()
