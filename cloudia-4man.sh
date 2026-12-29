@@ -16,24 +16,24 @@ trap 'c4m_aborted' INT
 # Konstanten als assoziatives Array (Benötigt Bash 4.0+)
 declare -A C4M_CONFIG=(
     [base_path]="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-    [venv_path]="${C4M_CONFIG[base_path]}/.c4m"
-    [inventory_path]="${C4M_CONFIG[base_path]}/inventory"
+    [venv_path]="/.c4m"
+    [inventory_path]="/inventory"
     [dialog_backtitle]="Cloudia - the foreman (cloudia-4man)"
 )
 
 # Liste der Umgebungen (C4M_ENVIRONMENTS) dynamisch füllen
 C4M_ENVIRONMENTS=()
 # Überprüfen, ob das Verzeichnis existiert
-if [ -d "${C4M_CONFIG[inventory_path]}" ]; then
+if [ -d "${C4M_CONFIG[base_path]}${C4M_CONFIG[inventory_path]}" ]; then
     # Scanne Unterverzeichnisse, schliesse "0-template" aus
-    for dir in "${C4M_CONFIG[inventory_path]}"/*/; do
+    for dir in "${C4M_CONFIG[base_path]}${C4M_CONFIG[inventory_path]}"/*/; do
         dir_name=$(basename "$dir")
         if [[ "$dir_name" != "0-template" && "$dir_name" != "*" ]]; then
             C4M_ENVIRONMENTS+=("$dir_name")
         fi
     done
 else
-    echo "Warnung: Inventory-Pfad ${C4M_CONFIG[inventory_path]} nicht gefunden."
+    echo "Warnung: Inventory-Pfad ${C4M_CONFIG[base_path]}${C4M_CONFIG[inventory_path]} nicht gefunden."
     exit 1
 fi
 
@@ -60,13 +60,13 @@ function c4m_hash() {
 # ==============================================================================
 # 0x01af/ROADMAP: Move into a separate menu function.
 # - Python Virtual Environment: Create
-if [ ! -d "${C4M_CONFIG[venv_path]}" ] || [ ! -x "${C4M_CONFIG[venv_path]}/bin/python" ]; then
+if [ ! -d "${C4M_CONFIG[base_path]}${C4M_CONFIG[venv_path]}" ] || [ ! -x "${C4M_CONFIG[base_path]}${C4M_CONFIG[venv_path]}/bin/python" ]; then
     # echo "Erstelle virtuelle Umgebung '.c4m' unter ${C4M_CONFIG[venv_path]}..."
-    python3 -m venv "${C4M_CONFIG[venv_path]}"
+    python3 -m venv "${C4M_CONFIG[base_path]}${C4M_CONFIG[venv_path]}"
 fi
 # - Python Virtual Enviroment: Activate
 # shellcheck disable=SC1091
-source "${C4M_CONFIG[venv_path]}/bin/activate"
+source "${C4M_CONFIG[base_path]}${C4M_CONFIG[venv_path]}/bin/activate"
 
 # - ansible-core & libraries: ensure, ansible-core and all required python libraries are installed (https://packaging.python.org/en/latest/tutorials/installing-packages/)
 if [ ! -f "${C4M_CONFIG[base_path]}/backend/python/requirements.txt" ]; then
@@ -103,7 +103,7 @@ function c4m_run_ansible() {
   
   # Starting provisioning service, and configuration & deployment management
   # ansible-playbook backend/ansible/c4m-bootstrap.yaml -i inventory/{$environment}/environment.yaml --tags "{$scope}" --ask-vault-pass
-  local ANSIBLE_ARGS=("backend/ansible/c4m-$action.yaml" -i "${C4M_CONFIG[inventory_path]}/$env/environment.yaml" --ask-vault-pass)
+  local ANSIBLE_ARGS=("${C4M_CONFIG[base_path]}/backend/ansible/c4m-$action.yaml" -i "${C4M_CONFIG[base_path]}${C4M_CONFIG[inventory_path]}/$env/environment.yaml" --ask-vault-pass)
   if [[ -n "$scope" && "$scope" != "any" ]]; then
     ANSIBLE_ARGS+=(--tags "$scope")
   fi
