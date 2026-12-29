@@ -81,15 +81,18 @@ if [ -f "${C4M_CONFIG[venv_path]}/requirements.sha256" ]; then
 fi
 if [ "${c4m_requirements_hash_current}" != "${c4m_requirements_hash_target}" ]; then
   # echo "Abweichung zur Soll-Version erkannt – aktualisiere Pakete in 'c4m'..."
-  python3 -m pip install --upgrade pip
-  python3 -m pip install --upgrade -r "${C4M_CONFIG[base_path]}/backend/python/requirements.txt"
+  "${C4M_CONFIG[base_path]}${C4M_CONFIG[venv_path]}/bin/python" -m pip install --upgrade pip
+  "${C4M_CONFIG[base_path]}${C4M_CONFIG[venv_path]}/bin/python" -m pip install --upgrade -r "${C4M_CONFIG[base_path]}/backend/python/requirements.txt"
   printf '%s\n' "${c4m_requirements_hash_target}" > "${C4M_CONFIG[venv_path]}/requirements.sha256"
 fi
 
+export PATH="${C4M_CONFIG[base_path]}${C4M_CONFIG[venv_path]}/bin:${PATH}"
+export VIRTUAL_ENV="${C4M_CONFIG[base_path]}${C4M_CONFIG[venv_path]}"
+
 # - ansible collections: ensure, all required collections are installed
-ansible-galaxy collection install --force -r "${C4M_CONFIG[base_path]}/backend/ansible/requirements.yaml"
+"${C4M_CONFIG[base_path]}${C4M_CONFIG[venv_path]}/bin/ansible-galaxy" collection install --force -r "${C4M_CONFIG[base_path]}/backend/ansible/requirements.yaml"
 # - ansible roles: ensure, all required roles are installed
-ansible-galaxy role install --force --roles-path "${C4M_CONFIG[base_path]}/backend/ansible/roles" -r "${C4M_CONFIG[base_path]}/backend/ansible/requirements.yaml"
+"${C4M_CONFIG[base_path]}${C4M_CONFIG[venv_path]}/bin/ansible-galaxy" role install --force --roles-path "${C4M_CONFIG[base_path]}/backend/ansible/roles" -r "${C4M_CONFIG[base_path]}/backend/ansible/requirements.yaml"
 
 # ==============================================================================
 # Main Functions
@@ -112,7 +115,7 @@ function c4m_run_ansible() {
   printf -- "%s\n" "${ANSIBLE_ARGS[*]}"
   printf -- "Please stand by for any requests or warnings...\n\n"
   
-  ansible-playbook "${ANSIBLE_ARGS[@]}" | tee "c4m-last-run.log"
+  "${C4M_CONFIG[base_path]}${C4M_CONFIG[venv_path]}/bin/ansible-playbook" "${ANSIBLE_ARGS[@]}" | tee "c4m-last-run.log"
   local ansible_status=${PIPESTATUS[0]}
   case $ansible_status in
     0) # everything okay
