@@ -1,5 +1,5 @@
 .c4m/
-.c4m/**
+.c4m/*
 inventory/*
 !inventory/0-template/
 !inventory/0-template/**
