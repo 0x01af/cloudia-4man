@@ -66,7 +66,7 @@ if [ ! -d "${C4M_CONFIG[base_path]}${C4M_CONFIG[venv_path]}" ] || [ ! -x "${C4M_
 fi
 # - Python Virtual Enviroment: Activate
 # shellcheck disable=SC1091
-source "${C4M_CONFIG[base_path]}${C4M_CONFIG[venv_path]}/bin/activate"
+# not needed: source "${C4M_CONFIG[base_path]}${C4M_CONFIG[venv_path]}/bin/activate"
 
 # - ansible-core & libraries: ensure, ansible-core and all required python libraries are installed (https://packaging.python.org/en/latest/tutorials/installing-packages/)
 if [ ! -f "${C4M_CONFIG[base_path]}/backend/python/requirements.txt" ]; then
@@ -74,7 +74,7 @@ if [ ! -f "${C4M_CONFIG[base_path]}/backend/python/requirements.txt" ]; then
   exit 1
 fi
 
-c4m_requirements_hash_target="$( c4m_hash("${C4M_CONFIG[base_path]}/backend/python/requirements.txt") )"
+c4m_requirements_hash_target="$( c4m_hash "${C4M_CONFIG[base_path]}/backend/python/requirements.txt" )"
 c4m_requirements_hash_current=""
 if [ -f "${C4M_CONFIG[venv_path]}/requirements.sha256" ]; then
   c4m_requirements_hash_current="$(cat "${C4M_CONFIG[venv_path]}/requirements.sha256")"
@@ -90,7 +90,6 @@ fi
 ansible-galaxy collection install --force -r "${C4M_CONFIG[base_path]}/backend/ansible/requirements.yaml"
 # - ansible roles: ensure, all required roles are installed
 ansible-galaxy role install --force --roles-path "${C4M_CONFIG[base_path]}/backend/ansible/roles" -r "${C4M_CONFIG[base_path]}/backend/ansible/requirements.yaml"
-
 
 # ==============================================================================
 # Main Functions
