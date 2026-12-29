@@ -7,12 +7,15 @@
 # based on:
 # - https://linuxize.com/post/bash-functions/
 # - https://github.com/RileyMeta/Bash-Dialog/blob/main/Examples/All_Menus/All_Menus.sh
+set -o pipefail
 trap 'c4m_aborted' INT
 
 ### Configuration
 # Konstanten als assoziatives Array (Benötigt Bash 4.0+)
 declare -A C4M_CONFIG=(
-    [inventory_path]="./inventory"
+    [base_path]="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+    [venv_path]="${base_path}/.c4m"
+    [inventory_path]="${base_path}/inventory"
     [dialog_backtitle]="Cloudia - the foreman (cloudia-4man)"
 )
 
@@ -34,13 +37,68 @@ else
 fi
 
 # Checking prerequisite
+
+
+VENV_DIR="${SCRIPT_DIR}/c4m"
+REQ_FILE="${SCRIPT_DIR}/requirements.txt"
+REQ_STAMP="${VENV_DIR}/.requirements.sha256"
+
+# Hilfsfunktion: SHA-256-Prüfsumme der requirements.txt ermitteln
+calc_req_hash() {
+    if command -v sha256sum >/dev/null 2>&1; then
+        sha256sum "${REQ_FILE}" | awk '{print $1}'
+    else
+        shasum -a 256 "${REQ_FILE}" | awk '{print $1}'
+    fi
+}
+
+# 1. Prüfen, ob VENV existiert; falls nicht, erstellen
+if [ ! -d "${C4M_CONFIG[venv_path]}" ] || [ ! -x "${C4M_CONFIG[venv_path]}/bin/python" ]; then
+    echo "Erstelle virtuelle Umgebung '.c4m' unter ${C4M_CONFIG[venv_path]}..."
+    python3 -m venv "${C4M_CONFIG[venv_path]}"
+fi
+
+# 2. VENV aktivieren
+# shellcheck disable=SC1091
+source "${C4M_CONFIG[venv_path]}/bin/activate"
+
+# 3. Soll-Version prüfen und bei Abweichung aktualisieren
+needs_update=0
+
+if [ ! -f "${REQ_FILE}" ]; then
+    echo "Fehler: ${REQ_FILE} nicht gefunden." >&2
+    exit 1
+fi
+
+target_hash="$(calc_req_hash)"
+current_hash=""
+if [ -f "${REQ_STAMP}" ]; then
+    current_hash="$(cat "${REQ_STAMP}")"
+fi
+
+
+
+if [ "${target_hash}" != "${current_hash}" ]; then
+    needs_update=1
+fi
+
+if [ "${needs_update}" -eq 1 ]; then
+    echo "Abweichung zur Soll-Version erkannt – aktualisiere Pakete in 'c4m'..."
+    python -m pip install --upgrade pip
+    python -m pip install --upgrade -r "${REQ_FILE}"
+    printf '%s\n' "${target_hash}" > "${REQ_STAMP}"
+else
+    echo "Ansible-Umgebung 'c4m' entspricht der Soll-Version."
+fi
+
+
 # 0x01af/ROADMAP: Move into a separate menu function.
 # - ansible-core & libraries: ensure, ansible-core and all required python libraries are installed (https://packaging.python.org/en/latest/tutorials/installing-packages/)
-python3 -m pip install --user -r backend/python/requirements.txt
+python3 -m pip install --user -r "${base_path}/backend/python/requirements.txt"
 # - ansible collections: ensure, all required collections are installed
-ansible-galaxy collection install --force -r backend/ansible/requirements.yaml --no-deps
+ansible-galaxy collection install --force -r  "${base_path}/backend/ansible/requirements.yaml" --no-deps
 # - ansible roles: ensure, all required roles are installed
-ansible-galaxy role install --force --roles-path backend/ansible/roles -r backend/ansible/requirements.yaml --no-deps
+ansible-galaxy role install --force --roles-path  "${base_path}/backend/ansible/roles" -r "${base_path}/backend/ansible/requirements.yaml" --no-deps
 
 ### Main Functions
 # INCLUDED AT ANSIBLE: Running provisioning service
