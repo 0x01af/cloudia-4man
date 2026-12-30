@@ -1,6 +1,6 @@
 ansible-core==2.22.1
 # pip packages (will be used by ansible playbook)
-kubernetes
+kubernetes==37.0.3
 # kubernetes requires: PyYAML
 passlib
 dnspython
