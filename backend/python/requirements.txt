@@ -3,4 +3,6 @@ ansible-core==2.22.1
 kubernetes==37.0.3
 # kubernetes requires: PyYAML
 passlib
+# passlib: Ansible module htpasswd
 dnspython
+# dnyspython: Ansible community.general.dig
